@@ -1,0 +1,65 @@
+.service-page-container {
+  padding-top: 80px; /* offset for header */
+  min-height: 100vh;
+}
+
+.service-header-banner {
+  position: relative;
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url('/hero_bg.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.service-main-title {
+  position: relative;
+  z-index: 2;
+  font-size: 3rem;
+  letter-spacing: 2px;
+}
+
+.service-content-section {
+  padding: 4rem 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.service-content-card {
+  max-width: 800px;
+  width: 100%;
+  padding: 3rem;
+}
+
+.service-subtitle {
+  font-size: 2rem;
+  color: var(--color-gold);
+  margin-bottom: 1.5rem;
+}
+
+.service-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--color-text-main);
+  white-space: pre-line;
+}
+
+.service-reservation-wrapper {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+@media (max-width: 768px) {
+  .service-header-banner {
+    height: 200px;
+  }
+  .service-main-title {
+    font-size: 2rem;
+  }
+  .service-content-card {
+    padding: 2rem 1.5rem;
+  }
+}
