@@ -4,6 +4,9 @@ import './Header.css';
 
 const Header = () => {
   const [activeDropdown, setActiveDropdown] = useState(null);
+  
+  // Check if user is logged in
+  const user = localStorage.getItem('user');
 
   const closeDropdown = () => setActiveDropdown(null);
 
@@ -51,10 +54,20 @@ const Header = () => {
           <Link to="/naming/intro" className="nav-link">작명서비스</Link>
         </div>
         
-        <div className="nav-item">
-          {/* Main page reservation jump, or if on subpage it scrolls down naturally if we handle hash, but since we are multi-page, we can just link to homepage hash or /#reservation. We'll link to /#reservation */}
-          <a href="/#reservation" className="nav-link highlight">예약하기</a>
-        </div>
+        {user ? (
+          <div className="nav-item">
+            <Link to="/dashboard" className="nav-link highlight">마이페이지 (AI 운세)</Link>
+          </div>
+        ) : (
+          <>
+            <div className="nav-item">
+              <Link to="/login" className="nav-link">로그인</Link>
+            </div>
+            <div className="nav-item">
+              <Link to="/signup" className="nav-link highlight">회원가입</Link>
+            </div>
+          </>
+        )}
       </nav>
     </header>
   );

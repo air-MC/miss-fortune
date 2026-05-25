@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import './ReservationForm.css';
 
 const ReservationForm = () => {
@@ -7,16 +7,19 @@ const ReservationForm = () => {
     phone: '',
     sajuDate: '',
     calendarType: '양력',
-    sajuTime: ''
+    isLeapMonth: false,
+    birthHour: '',
+    birthMinute: '',
+    birthTimeUnknown: false
   });
 
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
+    const { name, value, type, checked } = e.target;
     setFormData(prev => ({
       ...prev,
-      [name]: value
+      [name]: type === 'checkbox' ? checked : value
     }));
   };
 
@@ -60,7 +63,6 @@ const ReservationForm = () => {
                   <select id="calendarType" name="calendarType" value={formData.calendarType} onChange={handleChange}>
                     <option value="양력">양력</option>
                     <option value="음력">음력</option>
-                    <option value="윤달">윤달</option>
                   </select>
                 </div>
                 <div className="form-group half">
@@ -69,24 +71,58 @@ const ReservationForm = () => {
                 </div>
               </div>
 
+              {formData.calendarType === '음력' && (
+                <div className="form-group">
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                    <input
+                      type="checkbox"
+                      name="isLeapMonth"
+                      checked={formData.isLeapMonth}
+                      onChange={handleChange}
+                      style={{ width: 'auto', marginBottom: 0 }}
+                    />
+                    윤달 출생
+                  </label>
+                </div>
+              )}
+
               <div className="form-group">
-                <label htmlFor="sajuTime">태어난 시간 (Birth Time)</label>
-                <select id="sajuTime" name="sajuTime" value={formData.sajuTime} onChange={handleChange} required>
-                  <option value="">시간을 선택해주세요 (모를 경우 '모름' 선택)</option>
-                  <option value="모름">모름</option>
-                  <option value="자시">자시 (23:30 ~ 01:30)</option>
-                  <option value="축시">축시 (01:30 ~ 03:30)</option>
-                  <option value="인시">인시 (03:30 ~ 05:30)</option>
-                  <option value="묘시">묘시 (05:30 ~ 07:30)</option>
-                  <option value="진시">진시 (07:30 ~ 09:30)</option>
-                  <option value="사시">사시 (09:30 ~ 11:30)</option>
-                  <option value="오시">오시 (11:30 ~ 13:30)</option>
-                  <option value="미시">미시 (13:30 ~ 15:30)</option>
-                  <option value="신시">신시 (15:30 ~ 17:30)</option>
-                  <option value="유시">유시 (17:30 ~ 19:30)</option>
-                  <option value="술시">술시 (19:30 ~ 21:30)</option>
-                  <option value="해시">해시 (21:30 ~ 23:30)</option>
-                </select>
+                <label htmlFor="birthHour">태어난 시간 (Birth Time)</label>
+                <div style={{ display: 'flex', gap: '1rem' }}>
+                  <input
+                    type="number"
+                    id="birthHour"
+                    name="birthHour"
+                    min="0"
+                    max="23"
+                    value={formData.birthHour}
+                    onChange={handleChange}
+                    placeholder="시"
+                    disabled={formData.birthTimeUnknown}
+                    required={!formData.birthTimeUnknown}
+                  />
+                  <input
+                    type="number"
+                    name="birthMinute"
+                    min="0"
+                    max="59"
+                    value={formData.birthMinute}
+                    onChange={handleChange}
+                    placeholder="분"
+                    disabled={formData.birthTimeUnknown}
+                    required={!formData.birthTimeUnknown}
+                  />
+                </div>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                  <input
+                    type="checkbox"
+                    name="birthTimeUnknown"
+                    checked={formData.birthTimeUnknown}
+                    onChange={handleChange}
+                    style={{ width: 'auto', marginBottom: 0 }}
+                  />
+                  시간을 모름
+                </label>
               </div>
 
               <button type="submit" className="btn-gold submit-btn">예약 신청하기</button>
