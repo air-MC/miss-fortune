@@ -1,0 +1,471 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap');
+
+.zi-page section {
+  padding: 0;
+}
+
+body:has(.app-container--ziwei) {
+  background: #050510;
+  overflow-x: hidden;
+}
+
+.app-container--ziwei {
+  background: #050510;
+}
+
+.app-container--ziwei > main {
+  padding: 0;
+}
+
+.app-container--ziwei > footer {
+  display: none;
+}
+
+.zi-page {
+  --zi-gold: #d4af37;
+  --zi-gold-hi: #f3e2b8;
+  --zi-line: rgba(212, 175, 55, 0.38);
+  --zi-ink: #ece4d4;
+  --zi-muted: rgba(225, 218, 200, 0.88);
+  --zi-max: 1180px;
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  color: var(--zi-ink);
+  font-family: 'Noto Serif KR', serif;
+  overflow-x: hidden;
+}
+
+.zi-page__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: #080612;
+}
+
+.zi-page__backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 36%;
+}
+
+.zi-page__veil {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(8, 6, 18, 0.42) 0%, rgba(8, 6, 18, 0.18) 42%, rgba(8, 6, 18, 0.38) 100%);
+}
+
+.zi-page .mf-nav {
+  position: relative;
+  z-index: 10;
+}
+
+.zi-page__inner {
+  position: relative;
+  z-index: 2;
+  max-width: var(--zi-max);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 2.5vw, 2rem) clamp(1.5rem, 3vh, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.95rem, 1.8vh, 1.3rem);
+}
+
+/* panels — 배경이 비치는 얇은 글래스 */
+.zi-panel {
+  position: relative;
+  border: 1px solid var(--zi-line);
+  border-radius: 10px;
+  background: rgba(6, 5, 16, 0.38);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(212, 175, 55, 0.06);
+}
+
+.zi-panel::before,
+.zi-panel::after {
+  content: '';
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--zi-gold);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.zi-panel::before {
+  top: 7px;
+  left: 7px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.zi-panel::after {
+  right: 7px;
+  bottom: 7px;
+  border-left: none;
+  border-top: none;
+}
+
+/* icons — 스프라이트 원본 그대로, 추가 원형 프레임 없음 */
+.zi-icon {
+  display: block;
+  flex-shrink: 0;
+  aspect-ratio: var(--zi-ratio);
+  background-color: transparent;
+  background-image: var(--zi-strip);
+  background-repeat: no-repeat;
+  background-size: calc(var(--zi-count) * 100%) 100%;
+  background-position: var(--zi-pos) center;
+}
+
+.zi-icon--lg {
+  width: clamp(76px, 9vw, 96px);
+}
+
+.zi-icon--md {
+  width: clamp(58px, 6.5vw, 72px);
+}
+
+.zi-icon--sm {
+  width: clamp(46px, 5.2vw, 58px);
+}
+
+/* hero */
+.zi-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 38%);
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.35rem);
+  padding: 0.35rem 0 0.5rem;
+}
+
+.zi-hero__title {
+  margin: 0 0 0.25rem;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 700;
+  color: var(--zi-gold);
+  letter-spacing: 0.04em;
+  line-height: 1.12;
+}
+
+.zi-hero__en {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.4rem;
+  font-family: Cinzel, serif;
+  font-size: clamp(0.68rem, 0.95vw, 0.88rem);
+  letter-spacing: 0.16em;
+  color: rgba(212, 175, 55, 0.78);
+}
+
+.zi-hero__rule {
+  flex: 0 1 52px;
+  width: 52px;
+  max-width: 52px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45), transparent);
+}
+
+.zi-hero__tag {
+  margin: 0 0 0.45rem;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: clamp(0.68rem, 0.9vw, 0.82rem);
+  font-weight: 500;
+  color: rgba(212, 175, 55, 0.92);
+}
+
+.zi-hero__desc {
+  margin: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: clamp(0.74rem, 0.96vw, 0.88rem);
+  line-height: 1.65;
+  color: var(--zi-muted);
+}
+
+.zi-hero__visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: clamp(140px, 18dvh, 210px);
+}
+
+.zi-hero__visual-glow {
+  position: absolute;
+  inset: -8% -5% -5% 10%;
+  background:
+    radial-gradient(ellipse 70% 65% at 58% 48%, rgba(130, 70, 170, 0.42) 0%, transparent 68%),
+    radial-gradient(ellipse 50% 45% at 72% 55%, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.zi-hero__visual img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-height: clamp(150px, 20dvh, 230px);
+  object-fit: contain;
+  object-position: right center;
+  opacity: 0.92;
+  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 58% 50%, #000 28%, transparent 74%);
+  mask-image: radial-gradient(ellipse 78% 72% at 58% 50%, #000 28%, transparent 74%);
+  filter: drop-shadow(0 0 28px rgba(140, 80, 180, 0.35));
+}
+
+/* section titles */
+.zi-section-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(0.92rem, 1.25vw, 1.08rem);
+  font-weight: 600;
+  color: var(--zi-gold-hi);
+}
+
+.zi-section-title--center {
+  text-align: center;
+  margin-bottom: 0.65rem;
+}
+
+.zi-section-title--decorated {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.zi-section-title__rule {
+  flex: 1;
+  max-width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45), transparent);
+}
+
+/* card row — 아이콘 좌 / 텍스트 우 */
+.zi-card-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.55rem, 1vw, 0.75rem);
+  padding: clamp(0.75rem, 1.3vh, 0.95rem) clamp(0.65rem, 1.1vw, 0.85rem);
+  text-align: left;
+}
+
+.zi-card-row__body {
+  min-width: 0;
+}
+
+.zi-card-row__body h3 {
+  margin: 0 0 0.28rem;
+  font-size: clamp(0.76rem, 0.95vw, 0.88rem);
+  font-weight: 600;
+  color: var(--zi-gold);
+  line-height: 1.35;
+}
+
+.zi-card-row__body p {
+  margin: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: clamp(0.62rem, 0.76vw, 0.72rem);
+  line-height: 1.5;
+  color: var(--zi-muted);
+  word-break: keep-all;
+}
+
+/* about */
+.zi-about__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.5rem, 1vw, 0.7rem);
+}
+
+.zi-about__grid .zi-icon--lg {
+  width: clamp(52px, 6vw, 64px);
+}
+
+/* features */
+.zi-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(0.5rem, 1vw, 0.7rem);
+}
+
+.zi-features .zi-icon--md {
+  width: clamp(44px, 5vw, 54px);
+}
+
+/* analysis areas */
+.zi-areas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: clamp(0.45rem, 0.85vw, 0.6rem);
+}
+
+.zi-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: clamp(6.25rem, 10.5dvh, 7.5rem);
+  padding: 0.6rem 0.25rem 0.5rem;
+  text-decoration: none;
+  color: var(--zi-gold-hi);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.zi-area:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 175, 55, 0.58);
+}
+
+.zi-area span {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: clamp(0.64rem, 0.78vw, 0.74rem);
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+/* bottom banner */
+.zi-banner {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 0.85rem 1.1rem;
+  min-height: clamp(7rem, 13dvh, 9.5rem);
+  padding: clamp(1.4rem, 2.6vh, 1.9rem) clamp(1.15rem, 1.8vw, 1.45rem);
+}
+
+.zi-banner__glow {
+  width: clamp(46px, 4.8vw, 54px);
+  height: clamp(46px, 4.8vw, 54px);
+  flex-shrink: 0;
+  background: radial-gradient(circle, #fff6d0 0%, #d4af37 45%, transparent 70%);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.45));
+}
+
+.zi-banner__head {
+  margin: 0 0 0.2rem;
+  font-size: clamp(0.92rem, 1.22vw, 1.08rem);
+  font-weight: 600;
+  color: var(--zi-gold-hi);
+  line-height: 1.4;
+}
+
+.zi-banner__sub {
+  margin: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: clamp(0.7rem, 0.88vw, 0.82rem);
+  color: var(--zi-muted);
+  line-height: 1.5;
+}
+
+.zi-banner__btn {
+  flex-shrink: 0;
+  padding: 0.55rem 1.2rem;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: clamp(0.72rem, 0.88vw, 0.82rem);
+  font-weight: 600;
+  color: var(--zi-gold-hi);
+  text-decoration: none;
+  border: 1px solid var(--zi-line);
+  border-radius: 999px;
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.28);
+  transition: background 0.2s;
+}
+
+.zi-banner__btn:hover {
+  background: rgba(212, 175, 55, 0.12);
+}
+
+.zi-banner__moons {
+  width: 72px;
+  height: 22px;
+  flex-shrink: 0;
+  background:
+    radial-gradient(circle at 10% 50%, transparent 38%, rgba(212, 175, 55, 0.55) 40%, rgba(212, 175, 55, 0.55) 42%, transparent 44%),
+    radial-gradient(circle at 35% 50%, transparent 32%, rgba(212, 175, 55, 0.6) 34%, rgba(212, 175, 55, 0.6) 36%, transparent 38%),
+    radial-gradient(circle at 62% 50%, transparent 28%, rgba(212, 175, 55, 0.7) 30%, rgba(212, 175, 55, 0.7) 32%, transparent 34%),
+    radial-gradient(circle at 88% 50%, transparent 38%, rgba(212, 175, 55, 0.55) 40%, rgba(212, 175, 55, 0.55) 42%, transparent 44%);
+  opacity: 0.85;
+}
+
+@media (max-width: 960px) {
+  .zi-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .zi-hero__en {
+    justify-content: center;
+  }
+
+  .zi-hero__visual {
+    justify-content: center;
+  }
+
+  .zi-hero__visual img {
+    object-position: center;
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 30%, transparent 72%);
+    mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 30%, transparent 72%);
+  }
+
+  .zi-about__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .zi-features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .zi-areas {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .zi-features {
+    grid-template-columns: 1fr;
+  }
+
+  .zi-areas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .zi-banner {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .zi-banner__btn {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .zi-banner__moons {
+    display: none;
+  }
+}

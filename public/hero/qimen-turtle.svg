@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <radialGradient id="qm-shell" cx="40%" cy="35%" r="60%">
+      <stop offset="0%"   stop-color="#f5e090"/>
+      <stop offset="40%"  stop-color="#c8952a"/>
+      <stop offset="75%"  stop-color="#7a4e10"/>
+      <stop offset="100%" stop-color="#3a2008"/>
+    </radialGradient>
+    <radialGradient id="qm-head" cx="45%" cy="38%" r="55%">
+      <stop offset="0%"   stop-color="#e0c060"/>
+      <stop offset="100%" stop-color="#6a4010"/>
+    </radialGradient>
+    <radialGradient id="qm-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#d4af37" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#aa6a00" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="qm-shadow">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+
+  <!-- 배경 광채 -->
+  <ellipse cx="100" cy="110" rx="75" ry="65" fill="url(#qm-glow)" filter="url(#qm-shadow)"/>
+
+  <!-- 꼬리 -->
+  <path d="M100 168 Q94 180 90 185 Q100 178 110 185 Q106 180 100 168Z" fill="#6a4010" opacity="0.8"/>
+
+  <!-- 발 4개 -->
+  <ellipse cx="52"  cy="135" rx="10" ry="6.5" rx2="10" fill="#7a4e10" stroke="#c8952a" stroke-width="0.5" opacity="0.9" transform="rotate(-25 52 135)"/>
+  <ellipse cx="148" cy="135" rx="10" ry="6.5" fill="#7a4e10" stroke="#c8952a" stroke-width="0.5" opacity="0.9" transform="rotate(25 148 135)"/>
+  <ellipse cx="58"  cy="98"  rx="9"  ry="6"   fill="#7a4e10" stroke="#c8952a" stroke-width="0.5" opacity="0.9" transform="rotate(-40 58 98)"/>
+  <ellipse cx="142" cy="98"  rx="9"  ry="6"   fill="#7a4e10" stroke="#c8952a" stroke-width="0.5" opacity="0.9" transform="rotate(40 142 98)"/>
+
+  <!-- 등껍질 메인 -->
+  <ellipse cx="100" cy="118" rx="64" ry="52" fill="url(#qm-shell)" stroke="#d4af37" stroke-width="1.2" opacity="0.95"/>
+
+  <!-- 등껍질 테두리 장식 -->
+  <ellipse cx="100" cy="118" rx="64" ry="52" stroke="#f0d060" stroke-width="0.4" opacity="0.4" stroke-dasharray="3 5"/>
+
+  <!-- 9궁 격자 (洛書 낙서 - 기문둔갑 핵심) -->
+  <!-- 바깥 격자 사각형 -->
+  <rect x="67" y="88"  width="66" height="60" rx="2" stroke="#d4af37" stroke-width="0.8" opacity="0.85" fill="rgba(0,0,0,0.25)"/>
+  <!-- 내부 격자선 -->
+  <line x1="89"  y1="88"  x2="89"  y2="148" stroke="#d4af37" stroke-width="0.6" opacity="0.7"/>
+  <line x1="111" y1="88"  x2="111" y2="148" stroke="#d4af37" stroke-width="0.6" opacity="0.7"/>
+  <line x1="67"  y1="108" x2="133" y2="108" stroke="#d4af37" stroke-width="0.6" opacity="0.7"/>
+  <line x1="67"  y1="128" x2="133" y2="128" stroke="#d4af37" stroke-width="0.6" opacity="0.7"/>
+
+  <!-- 9궁 숫자 (洛書 배열: 4 9 2 / 3 5 7 / 8 1 6) -->
+  <text x="78"  y="103" font-family="serif" font-size="9" fill="#f5e0a0" opacity="0.95" text-anchor="middle">四</text>
+  <text x="100" y="103" font-family="serif" font-size="9" fill="#f5e0a0" opacity="0.95" text-anchor="middle">九</text>
+  <text x="122" y="103" font-family="serif" font-size="9" fill="#f5e0a0" opacity="0.95" text-anchor="middle">二</text>
+  <text x="78"  y="123" font-family="serif" font-size="9" fill="#f5e0a0" opacity="0.95" text-anchor="middle">三</text>
+  <text x="100" y="123" font-family="serif" font-size="10" fill="#d4af37" opacity="1"    text-anchor="middle">五</text>
+  <text x="122" y="123" font-family="serif" font-size="9" fill="#f5e0a0" opacity="0.95" text-anchor="middle">七</text>
+  <text x="78"  y="143" font-family="serif" font-size="9" fill="#f5e0a0" opacity="0.95" text-anchor="middle">八</text>
+  <text x="100" y="143" font-family="serif" font-size="9" fill="#f5e0a0" opacity="0.95" text-anchor="middle">一</text>
+  <text x="122" y="143" font-family="serif" font-size="9" fill="#f5e0a0" opacity="0.95" text-anchor="middle">六</text>
+
+  <!-- 중앙 五 강조 -->
+  <circle cx="100" cy="118" r="8" stroke="#d4af37" stroke-width="0.7" opacity="0.6" fill="none"/>
+
+  <!-- 머리 -->
+  <ellipse cx="100" cy="60" rx="22" ry="18" fill="url(#qm-head)" stroke="#d4af37" stroke-width="0.9" opacity="0.95"/>
+  <!-- 눈 -->
+  <circle cx="91" cy="57" r="3"   fill="#1a0a00" stroke="#d4af37" stroke-width="0.5"/>
+  <circle cx="109" cy="57" r="3"  fill="#1a0a00" stroke="#d4af37" stroke-width="0.5"/>
+  <circle cx="92"  cy="56.5" r="1" fill="#f0d060" opacity="0.8"/>
+  <circle cx="110" cy="56.5" r="1" fill="#f0d060" opacity="0.8"/>
+  <!-- 목 연결 -->
+  <rect x="88" y="72" width="24" height="14" rx="4" fill="#8a5a18" stroke="#c8952a" stroke-width="0.6"/>
+
+  <!-- 등껍질 무늬 (육각형 패턴 암시) -->
+  <path d="M76 92 Q82 87 88 92" stroke="#a07020" stroke-width="0.5" opacity="0.5" fill="none"/>
+  <path d="M112 92 Q118 87 124 92" stroke="#a07020" stroke-width="0.5" opacity="0.5" fill="none"/>
+  <path d="M76 144 Q82 149 88 144" stroke="#a07020" stroke-width="0.5" opacity="0.5" fill="none"/>
+  <path d="M112 144 Q118 149 124 144" stroke="#a07020" stroke-width="0.5" opacity="0.5" fill="none"/>
+
+  <!-- 장식 별 -->
+  <circle cx="165" cy="80"  r="1.5" fill="#d4af37" opacity="0.7"/>
+  <circle cx="35"  cy="80"  r="1.2" fill="#d4af37" opacity="0.6"/>
+  <circle cx="170" cy="140" r="1"   fill="#fff"    opacity="0.5"/>
+  <circle cx="30"  cy="145" r="1"   fill="#fff"    opacity="0.5"/>
+</svg>

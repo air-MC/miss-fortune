@@ -5,6 +5,7 @@ const ReservationForm = () => {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
+    gender: '여',
     sajuDate: '',
     calendarType: '양력',
     isLeapMonth: false,
@@ -58,6 +59,13 @@ const ReservationForm = () => {
               </div>
 
               <div className="form-row">
+                <div className="form-group half">
+                  <label htmlFor="gender">성별</label>
+                  <select id="gender" name="gender" value={formData.gender} onChange={handleChange} required>
+                    <option value="여">여성</option>
+                    <option value="남">남성</option>
+                  </select>
+                </div>
                 <div className="form-group half">
                   <label htmlFor="calendarType">양력/음력</label>
                   <select id="calendarType" name="calendarType" value={formData.calendarType} onChange={handleChange}>

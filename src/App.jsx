@@ -3,6 +3,8 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Home from './pages/Home';
 import ServicePage from './pages/ServicePage';
+import ZiweiIntro from './pages/ZiweiIntro';
+import QimenIntro from './pages/QimenIntro';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import Dashboard from './pages/Dashboard';
@@ -28,10 +30,18 @@ const ScrollToHash = () => {
 };
 
 const App = () => {
+  const location = useLocation();
+  const isHome = location.pathname === '/';
+  const isZiweiIntro = location.pathname === '/ziwei/intro';
+  const isQimenIntro = location.pathname === '/qimen/intro';
+  const isIntroPage = isZiweiIntro || isQimenIntro;
+
   return (
-    <div className="app-container">
+    <div
+      className={`app-container${isHome ? ' app-container--home' : ''}${isZiweiIntro ? ' app-container--ziwei' : ''}${isQimenIntro ? ' app-container--qimen' : ''}`}
+    >
       <ScrollToHash />
-      <Header />
+      <Header className={isHome || isIntroPage ? 'header--home' : ''} />
 
       <main>
         <Routes>
@@ -39,6 +49,8 @@ const App = () => {
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/ziwei/intro" element={<ZiweiIntro />} />
+          <Route path="/qimen/intro" element={<QimenIntro />} />
           <Route path="/:category/:subTopic?" element={<ServicePage />} />
         </Routes>
       </main>

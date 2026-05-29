@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './Header.css';
 
-const Header = () => {
+const Header = ({ className = '' }) => {
   const [activeDropdown, setActiveDropdown] = useState(null);
   
   // Check if user is logged in
@@ -11,7 +11,7 @@ const Header = () => {
   const closeDropdown = () => setActiveDropdown(null);
 
   return (
-    <header className="main-header">
+    <header className={`main-header ${className}`.trim()}>
       <Link to="/" className="logo">MISS-FORTUNE</Link>
       
       <nav className="desktop-nav">
